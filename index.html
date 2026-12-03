@@ -1,1010 +1,1039 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Andrew Tomfohrde</title>
-  <style>
-:root {
-
---bg: #030b06;           /* almost black green */
---bg-soft: #06150e;      /* card + section base */
---card: #071a12;
-
---accent: #1ecb7a;       /* main emerald */
---accent-soft: #0e3f2a;
-
---heading: #e7fff4;
---text: #bfe8d3;
---muted: #7fa894;
-
-}
   
-    * {
-      box-sizing: border-box;
-    }
-  
-    html {
-      scroll-behavior: smooth;
-    }
-  
-    body {
-  margin: 0;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-
-  background:
-    radial-gradient(circle at 15% 25%, rgba(0, 180, 120, 0.06), transparent 45%),
-    radial-gradient(circle at 85% 35%, rgba(40, 90, 255, 0.05), transparent 50%),
-    linear-gradient(180deg, #020508 0%, #03090a 40%, #010304 100%);
-
-  color: #d7efe6;
-
-  color: var(--text);
-  line-height: 1.75;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-
-  background:
-    radial-gradient(circle at center,
-      transparent 55%,
-      rgba(0,0,0,0.6) 100%
-    );
-}
-  
-    a {
-      color: var(--accent-2);
-      text-decoration: none;
-      transition: color 0.22s ease;
-    }
-  
-    a:hover {
-      color: #d6f5ff;
-    }
-  
-    .container {
-      width: min(100% - 2rem, var(--max-width));
-      margin: 0 auto;
-    }
-  
-    .hero {
-  min-height: 72vh;
-  padding: 6rem 1rem 7rem;
-  background:
-  linear-gradient(rgba(6, 16, 11, 0.55), rgba(4, 10, 8, 0.84)),
-    radial-gradient(circle at center, rgba(0, 120, 70, 0.10), transparent 45%),
-    url("websitephoto.jpg") center/cover;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05), transparent 22%),
-    radial-gradient(circle at 80% 25%, rgba(255,255,255,0.04), transparent 18%);
-  pointer-events: none;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 170px;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,0) 60%,
-    #020508 100%
-  );
-  pointer-events: none;
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 980px;
-  animation: heroFade 1s ease;
-}
-
-.hero-kicker {
-  display: inline-block;
-  margin-bottom: 1rem;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid rgba(255,255,255,0.16);
-  border-radius: 999px;
-  background: rgba(255,255,255,0.06);
-  backdrop-filter: blur(8px);
-  color: rgba(255,255,255,0.88);
-  font-size: 0.92rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  margin: 0;
-  color: #f7fbf8;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
-  font-size: clamp(3.2rem, 8vw, 6.4rem);
-  text-shadow: 0 10px 35px rgba(0,0,0,0.28);
-}
-
-.hero p {
-  margin: 1.35rem auto 0;
-  max-width: 760px;
-  color: rgba(255,255,255,0.92);
-  font-size: clamp(1.05rem, 2vw, 1.28rem);
-  line-height: 1.7;
-  text-shadow: 0 4px 16px rgba(0,0,0,0.22);
-}
-
-.hero-actions {
-  margin-top: 2rem;
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.hero-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.9rem 1.35rem;
-  border-radius: 999px;
-  font-weight: 600;
-  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
-}
-
-.hero-btn:hover {
-  transform: translateY(-2px);
-}
-
-.hero-btn.primary {
-  background: linear-gradient(90deg, #0d8f5b, #16b36e);
-  color: white;
-  box-shadow: 0 12px 28px rgba(0,0,0,0.22);
-}
-
-.hero-btn.secondary {
-  background: rgba(255,255,255,0.08);
-  color: white;
-  border: 1px solid rgba(255,255,255,0.18);
-  backdrop-filter: blur(8px);
-}
-
-.hero-scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 1.4rem;
-  transform: translateX(-50%);
-  z-index: 2;
-  width: 42px;
-  height: 42px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.18);
-  background: rgba(255,255,255,0.08);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  animation: bob 2s ease-in-out infinite;
-}
-
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(4, 10, 7, 0.78);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(80, 120, 100, 0.20);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-}
-
-.nav-inner {
-  width: min(100% - 2rem, var(--max-width));
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
-  gap: 2.1rem;
-  padding: 1rem 0;
-  flex-wrap: wrap;
-}
-
-.nav a {
-  color: rgba(255,255,255,0.78);
-  font-size: 0.98rem;
-  position: relative;
-  padding-bottom: 0.2rem;
-  transition: color 0.22s ease;
-}
-
-.nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.15rem;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, #1ac27c, #6ff0b1);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.22s ease;
-}
-
-.nav a:hover {
-  color: white;
-}
-
-.nav a:hover::after {
-  transform: scaleX(1);
-}
-
-@keyframes heroFade {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes bob {
-  0%, 100% {
-    transform: translateX(-50%) translateY(0);
-  }
-  50% {
-    transform: translateX(-50%) translateY(6px);
-  }
-}
-
-@media (max-width: 700px) {
-  .hero {
-    min-height: 64vh;
-    padding: 5rem 1rem 6rem;
-  }
-
-  .hero p {
-    max-width: 92%;
-  }
-
-  .hero-actions {
-    gap: 0.8rem;
-  }
-}
-  
-    section {
-      padding: 4rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-    }
-  
-    .section-title {
-      text-align: center;
-      color: #e9fff8;
-      text-shadow:  0 0 14px rgba(0, 255, 160, 0.12),  0 0 30px rgba(40, 120, 255, 0.08);
-          font-weight: 700;
-      font-size: clamp(2rem, 4vw, 2.6rem);
-      margin: 0 0 0.55rem;
-      letter-spacing: -0.03em;
-    }
-  
-    .section-rule {
-      width: 58px;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      margin: 0 auto 1.6rem;
-      border-radius: 999px;
-      box-shadow: 0 0 18px rgba(89,183,255,0.35);
-    }
-  
-    .card {
-      border: 1px solid rgba(60, 255, 180, 0.08);     
-       background: linear-gradient(160deg, rgba(6, 18, 16, 0.95), rgba(2, 8, 10, 0.95)
-  );      padding: 2.2rem; 
-      border-radius: 24px; 
-      box-shadow: 0 25px 60px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.03);    
-    backdrop-filter: blur(12px);  
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  backdrop-filter: blur(10px);
-}
-    .contact-box {
-      border: 1px solid var(--line);
-      background: linear-gradient(180deg, var(--panel-strong), var(--panel));
-      border-radius: 22px;
-      padding: 2rem;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(6px);
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-    }
-  
-    .card:hover,
-    .contact-box:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.34);
-      border-color: rgba(141,227,255,0.22);
-    }
-  
-   .about-layout {
-  display: block;
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto;
-}
-
-.about-text {
-  width: 100%;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  background: linear-gradient(
-    145deg,
-    rgba(11, 36, 26, 0.8),
-    rgba(3, 12, 11, 0.85)
-  );
-  border: 1px solid rgba(120, 220, 175, 0.15);
-  border-radius: 22px;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.32);
-}
-
-.about-text p {
-  max-width: 72ch;
-  font-size: 1.05rem;
-  line-height: 1.85;
-}
-  
-    .portrait {
-      width: 100%;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #202831;
-      box-shadow: var(--shadow);
-    }
-  
- 
-  
-    .about-text h3,
-    .subheading {
-      margin: 0 0 0.8rem;
-      color: var(--heading);
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-  
-    .about-text p,
-    .project-copy p,
-    .card p {
-      margin: 0 0 1rem;
-      color: var(--text);
-    }
-  
-    .muted {
-      color: var(--muted);
-    }
-  
-    .two-col-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem 2rem;
-      padding-left: 1.2rem;
-      margin: 0.8rem 0 0;
-      color: var(--text);
-    }
-  
-    .project-card {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.022));
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      overflow: hidden;
-      margin-bottom: 1.5rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-  
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 28px 65px rgba(0,0,0,0.35);
-      border-color: rgba(141,227,255,0.2);
-    }
-
-    .skills-card {
-  text-align: center;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.skills-card h3 {
-  margin-top: 2.5rem;
-}
-
-.skills-card p {
-  max-width: 720px;
-  margin: 0.5rem auto 0;
-  line-height: 1.8;
-}
-  
-    .project-image {
-      background:
-        radial-gradient(circle at top left, rgba(141,227,255,0.10), transparent 35%),
-        #11161b;
-      border-right: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-  
-    .project-copy {
-      padding: 2rem;
-    }
-  
-    .project-copy h3 {
-      margin: 0 0 1rem;
-      color: var(--heading);
-      font-weight: 700;
-      font-size: clamp(1.7rem, 3vw, 2.2rem);
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-    }
-  
-    .project-image img {
-      max-width: 100%;
-      display: block;
-    }
-  
-    .meta-links {
-      margin-top: 1rem;
-    }
-  
-    .simple-list {
-      margin: 0;
-      padding-left: 1.2rem;
-    }
-  
-    .simple-list li {
-      margin-bottom: 0.45rem;
-    }
-  
-    .contact-box {
-      max-width: 760px;
-      margin: 0 auto;
-      text-align: center;
-    }
-  
-    .ai-layout {
-      position: relative;
-      width: 100%;
-      height: 260px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-  
-    .ai-base {
-      width: 85%;
-      border-radius: 14px;
-      box-shadow: 0 14px 34px rgba(0,0,0,.38);
-    }
-  
-    .ai-overlay {
-      position: absolute;
-      width: 120px;
-      border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(0,0,0,.6);
-      border: 2px solid #111;
-      background: #11161b;
-    }
-  
-    .ai-left {
-      top: 10px;
-      left: 18px;
-    }
-  
-    .ai-right {
-      top: 10px;
-      right: 18px;
-    }
-  
-    footer {
-      padding: 2.5rem 1rem 3rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .education-card {
-  max-width: 980px;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.education-top {
-  margin-bottom: 1.8rem;
-}
-
-.school-name {
-  margin: 0;
-  color: var(--heading);
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.education-date {
-  margin: 0.55rem 0 0;
-  color: var(--muted);
-  font-size: 1rem;
-}
-
-.education-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.2rem;
-  margin-bottom: 1.8rem;
-}
-
-.education-block h4 {
-  margin: 0 0 0.8rem;
-  color: var(--heading);
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.education-block p {
-  margin: 0 0 0.55rem;
-}
-
-.coursework-block {
-  margin-top: 0.5rem;
-}
-
-.coursework-columns {
-  columns: 2;
-  column-gap: 2.5rem;
-  margin: 0.8rem 0 0;
-  padding-left: 1.2rem;
-}
-
-.coursework-columns li {
-  break-inside: avoid;
-  margin-bottom: 0.55rem;
-}
-
-@media (max-width: 800px) {
-  .education-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .coursework-columns {
-    columns: 1;
-  }
-
-  .school-name {
-    font-size: 1.65rem;
-  }
-}
-  
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  
-    @media (max-width: 900px) {
-      .project-card {
-        grid-template-columns: 1fr;
-      }
-  
-      .project-image {
-        border-right: none;
-        border-bottom: 1px solid rgba(255,255,255,0.08);
-        min-height: 220px;
-      }
-  
-      .about-layout {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
-      }
-  
-      .portrait {
-        max-width: 240px;
-        margin: 0 auto;
-      }
-  
-      .two-col-list {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+    
 </head>
-<body>
-  <header class="hero" id="top">
-    <div class="hero-inner">
+
+<style>
+body {
+  background-image: url('./images/professional/code.gif');
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 0 35px;
+}
+
+  @font-face {
+src:  url('/fonts/JBLACK.TTF');
+font-family: JBLACK;
+}
+
+@font-face {
+font-family: DigiBop;
+src: url(https://dl.dropbox.com/s/8maabpvuycdrlai/DigiBop-Regular.ttf);
+}
+
+@font-face {
+font-family: Nintendo-DS-BIOS;
+src: url(https://dl.dropbox.com/s/vlxjtnvrl9s0snp/Nintendo-DS-BIOS.ttf);
+}
+
+@font-face {
+font-family: porkys;
+src: url(https://dl.dropbox.com/s/7m63bv7puqb6y75/PORKYS_.TTF);
+}
+
+@font-face {
+font-family: windows;
+src: url(https://dl.dropbox.com/s/cn0l1yjacta4whv/W95FA.otf);
+}
+
+
+@media (max-width: 600px) {
+ .facet_sidebar {
+   display: none;
+  }
+}
+
+.header {
+  display: block
+  max-width: auto;
+}
+
+.title { 
+  font-family: windows;
+  color: white;
+   text-shadow: 0 0 30px black , 0 0 50px black;  
+   font-size: 100px;    
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.2;
+  a:link {color: white;}      /* unvisited link */
+  a:visited {color: white;}   /* visited link */
+  a:hover {color: white;}     /* mouse over link */
+  a:active {color: white;}    /* selected link */
+}
+
+
+.heading { 
+  font-family: windows;
+  color: white;
+   text-shadow: 0 0 30px black , 0 0 50px black;  
+   font-size: 75px;    
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.2;
+  a:link {color: white;}      /* unvisited link */
+  a:visited {color: white;}   /* visited link */
+  a:hover {color: white;}     /* mouse over link */
+  a:active {color: white;}    /* selected link */
+}
+
+.custom-scroll {
   
-      <h1>Andrew Tomfohrde</h1>
+z-index: 1;
+    margin:0 auto;
+    bottom: 0px;
+    justify-content: center;
+    padding: 10px;
+    height: 1050px;
+    max-width: 1500px;
+    overflow-y:scroll;
+    position: relative;
+    background: #333333;
+ overflow-x: hidden;
+   border: 10px solid transparent;
+   border-color: #006600;
+  /*border-image: url(/borders/frame1.png) 18 round; */
   
-      <p>
-        Designing intelligent software, simulation, and systems for environmental resilience, 
-        medical technology innovation, interactive experiences, and ethical impact.
-      </p>
-  
-      <div class="hero-actions">
-        <a class="hero-btn primary" href="#projects">View Projects</a>
-        <a class="hero-btn secondary" href="#contact">Get In Touch</a>
+
+        }
+
+.content {
+       z-index: 2;
+
+    width: 100%;
+    height: auto;
+    /* Match container height */
+    overflow-y: scroll;
+    /* Enable vertical scrolling */
+    overflow-x: hidden;
+    /* Disable horizontal scrolling */
+    padding-right: 10px;
+    /* Space for scrollbar */
+    box-sizing: content-box;
+    /* Ensure padding does not affect width */
+}
+
+
+
+
+
+.computer-cutout {
+position: absolute;
+left: -500px;
+bottom: 0px;
+height: auto;
+width: 1200px;
+z-index: 1;
+  pointer-events: none;
+
+
+}
+
+.creditMichi {
+  background: white;
+position: absolute;
+left: 700px;
+bottom: 0px;
+font-size: 30px;
+width: 1400px;
+  z-index: 2;
+
+}
+
+
+.me-cutout {
+
+position: absolute;
+left: 0px;
+bottom: 0px;
+height: auto;
+width: 700px;
+z-index: 1;
+  pointer-events: none;
+
+}
+
+.quote {
+
+position: absolute;
+left: 0px;
+top: 0px;
+height: 375px;
+width: auto;
+z-index: 1;
+  pointer-events: none;
+     border: 10px solid transparent;
+   border-color: #006600;
+
+}
+
+.h1 {
+  text-align: center;
+  margin: 0 auto;
+  justify-content: center;
+  line-height: 1.2;
+    color: white;
+
+}
+.subheading0 {
+
+  text-align: center;
+  margin: 0 auto;
+  justify-content: center;
+  line-height: 1.2;
+    color: white;
+
+}
+.paragraph0 {
+  font-size: 20px;
+  text-align: center;
+  margin: 0 auto;
+  justify-content: center;
+  line-height: 1.5;
+  color: white;
+}
+.subheading1 {
+  float: left;
+  width: 50%;
+  text-align: center;
+  margin: 0 auto;
+  justify-content: center;
+  line-height: 1.2;
+    color: white;
+
+}
+.subheading2 {
+  float: right;
+    width: 50%;
+  text-align: center;
+  margin: 0 auto;
+  justify-content: center;
+  line-height: 1.2;
+    color: white;
+
+}
+.paragraph1 {
+    float: left;
+  width: 50%;
+  text-align: center;
+  margin: 0 auto;
+  justify-content: center;
+  line-height: 1.2;
+    color: white;
+
+}
+.paragraph2 {
+    float: right;
+    width: 50%;
+  text-align: center;
+  margin: 0 auto;
+  justify-content: center;
+  line-height: 1.2;
+    color: white;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+
+.wrapper {
+    max-width: 1500px;
+    width: 100%;
+    position: relative;
+        align-items: center;
+    justify-content: center;
+    display: flex;
+
+}
+
+.wrapper i {
+    height: 50px;
+    width: 50px;
+    background: #006600;
+    text-align: center;
+    line-height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    font-size: 1.25 rem;
+    transform: translateY(-50%);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.23);
+      z-index: 999
+
+}
+
+.wrapper i:first-child {
+    left: 5px;
+    z-index: 999
+    position: relative;
+  pointer-events: all;
+}
+
+.wrapper i:last-child {
+    right: 20px;
+    z-index: 999
+        position: relative;
+  pointer-events: all;
+    
+
+}
+
+.wrapper j {
+    height: 50px;
+    width: 50px;
+    background: #006600;
+    text-align: center;
+    line-height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    font-size: 1.25 rem;
+    transform: translateY(-50%);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.23);
+      z-index: 999
+
+}
+
+.wrapper j:first-child {
+    left: 5px;
+    z-index: 999
+  pointer-events: all;
+}
+
+.wrapper j:last-child {
+    right: 20px;
+    z-index: 999
+      pointer-events: all;
+}
+
+.wrapper .carousel {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% / 3) - 12px);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: 0;
+}
+
+
+
+.carousel :where(.card, .img) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel.dragging {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+}
+
+.carousel.no-transition {
+    scroll-behavior: auto;
+}
+
+.carousel.dragging .card {
+    cursor: grab;
+    user-select: none;
+}
+
+.carousel .card {
+    scroll-snap-align: start;
+    height: 340px;
+    list-style: none;
+    background: #FDE8EA;
+    border-radius: 8px;
+    display: flex;
+    cursor: pointer;
+    width: 98%;
+    padding-bottom: 15px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+
+.wrapper .carousel2 {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% / 3) - 12px);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: 0;
+}
+
+.carousel2::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel2 :where(.card, .img) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel2.dragging {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+}
+
+.carousel2.no-transition {
+    scroll-behavior: auto;
+}
+
+.carousel2.dragging .card {
+    cursor: grab;
+    user-select: none;
+}
+
+.carousel2 .card {
+    scroll-snap-align: start;
+    height: 340px;
+    list-style: none;
+    background: #FDE8EA;
+    border-radius: 8px;
+    display: flex;
+    cursor: pointer;
+    width: 98%;
+    padding-bottom: 15px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.card .img {
+    width: 140px;
+    height: 140px;
+    
+
+}
+
+.card .img img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+
+.card h2 {
+    font-weight: 500;
+    font-size: 1.56rem;
+    margin: 30px 0 5px;
+      text-align: center;
+  justify-content: center;
+}
+
+.card span {
+    color: #006600;
+    font-size: 1.31rem;
+
+}
+
+/* Skills dropdowns */
+.skill-dropdown {
+    margin: 10px auto;
+    width: 95%;
+    border: 2px solid #006600;
+    color: white;
+}
+
+.skill-dropdown summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.skill-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Dropdown arrow */
+.skill-dropdown summary::after {
+    content: "\25B6";
+    transition: transform 0.2s ease;
+}
+
+/* Rotate arrow when expanded */
+.skill-dropdown[open] summary::after {
+    transform: rotate(90deg);
+}
+
+/* Hover effect */
+.skill-dropdown summary:hover {
+    background: #006600;
+}
+
+.skill-dropdown .paragraph0 {
+    padding: 12px;
+}
+
+.contact-info {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+    text-align: center;
+    color: white;
+    font-size: 24px;
+    line-height: 1.8;
+    padding: 20px;
+}
+
+.contact-info a {
+    position: relative;
+    z-index: 11;
+    pointer-events: auto;
+    color: white;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.contact-info a:hover {
+    color: #00cc00;
+}
+
+.education-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    margin: 15px auto 25px;
+    width: 100%;
+}
+
+.education-column {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    color: white;
+}
+
+.education-column .subheading0 {
+    margin-bottom: 8px;
+}
+
+.education-column .paragraph0 {
+    font-size: 20px;
+    line-height: 1.5;
+}
+@media screen and (max-width: 900px) {
+    .wrapper .carousel {
+        grid-auto-columns: calc((100% / 2) - 9px);
+
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .wrapper .carousel {
+        grid-auto-columns: 100%;
+
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .wrapper .carousel2 {
+        grid-auto-columns: calc((100% / 2) - 9px);
+
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .wrapper .carousel2 {
+        grid-auto-columns: 100%;
+
+    }
+}
+
+                      
+</style>      
+
+<div class = "header">
+<h1 class = "title"> Andrew Tomfohrde </h1>
       </div>
-    </div>
-  
-    <a class="hero-scroll" href="#about" aria-label="Scroll to About">
-      ↓
-    </a>
-  </header>
 
-  
+<div class="custom-scroll">
+        
+                
+                <div class = "header">
+<h1 class = "heading"> About Me </h1>
 
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-
-  <main>
-   <section id="about">
-  <div class="container">
-    <h2 class="section-title">About Me</h2>
-    <div class="section-rule"></div>
-
-    <div class="about-layout">
-      <div class="about-text">
-
-        <h3>Background</h3>
-
-        <p>
-          I'm a Computer Science and Management Information
-          Systems graduate from the University of Minnesota.
-          I enjoy building practical software that connects
-          technology with real-world problems, especially in
-          healthcare, transportation, and environmental research.
-        </p>
-
-        <p>
-          My experience spans medical-device software, robotics
-          simulation, and machine learning. I've worked on
-          hardware/software integration, testing, technical
-          documentation, and tools that help teams understand
-          complex systems.
-        </p>
-
-        <p>
-          I'm interested in developing reliable, thoughtful
-          technology that improves everyday life and supports
-          a more sustainable future.
-        </p>
-
-      </div>
-    </div>
-  </div>
-</section>
-    
-    <section id="education">
-      <div class="container">
-        <h2 class="section-title">Education</h2>
-        <div class="section-rule"></div>
-    
-        <div class="card education-card">
-          <div class="education-top">
-            <div class="education-main">
-              <h3 class="school-name">University of Minnesota Twin Cities</h3>
-              <p class="education-date">September 2022 – May 2026</p>
-            </div>
-          </div>
-    
-          <div class="education-grid">
-            <div class="education-block">
-              <h4>Degrees</h4>
-              <p>B.S. in Computer Science</p>
-              <p>B.S. in Management Information Systems</p>
-            </div>
-    
-            <div class="education-block">
-              <h4>Colleges</h4>
-              <p>College of Science and Engineering</p>
-              <p>Carlson School of Management</p>
-            </div>
-          </div>
-    
-    
-    
-          
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <h2 class="section-title">Projects</h2>
-        <div class="section-rule"></div>
-
-        <article class="project-card">
-          <div class="project-image" style="flex-direction: column; gap: 12px;">
-            <img src="fundascameraeye.png" alt="Retinal imaging results" style="width:100%; border-radius:8px;">
-            <img src="fundascamera.png" alt="Fundus camera hardware prototype" style="width:100%; border-radius:8px;">
-          </div>
-
-          <div class="project-copy">
-            <h3>Telehealth Fundus Camera</h3>
-            <p>
-              Helped develop a fundus camera system under Dan Orban at the Earl E. Bakken Medical Devices Center.
-              The project focused on designing a portable retinal imaging device capable of remote screening and image capture.
-            </p>
-            <p>
-              Contributions included exploring remote communication approaches for Raspberry Pi integration,
-              investigating VNC tunneling and WebSocket-based solutions, and supporting hardware/software interaction
-              for camera control, preview, and capture workflows.
-            </p>
-
-            <div class="meta-links">
-              <span class="muted">
-                Tools: Raspberry Pi · Remote Networking · VNC · WebSockets · Stepper Motor Control · Hardware Prototyping
-              </span>
-            </div>
-          </div>
-        </article>
-
-<article class="project-card">
-<div class="project-image" style="padding: 1.5rem;">
-  <img src="geneai.png"
-       alt="Gene start site prediction models"
-       style="width:100%; height:auto; object-fit:contain; border-radius:8px;">
+<p class = "paragraph0">
+Hi my name is Andrew, but I also go by Andre. I am a Computer Science and Management Information Systems graduate from University of Minnesota. 
+<br> 
+I enjoy many different activities such as fishing, camping, snowboarding, exploring the world & cultures, drawing, reading, live music, and playing pool with my mates!
+<br> 
+I have always loved digging deep into the why and how something works, experimenting with different ideas, and hearing how other people approach their own problems and ideas.  This is why I gravitated towards Computer Science.
+<br> 
+I am fascinated with the complex world of computers and how they are shaping our future. I believe it is crucial for our society to be careful with these emerging technologies and to be mindful when developing and what it means, to improve life for Humankind. 
+<br> 
+</p>
+<div class="header">
+    <h1 class="heading">Projects</h1>
 </div>
 
-  <div class="project-copy">
-    <h3>Gene Start Site Prediction using Machine Learning</h3>
+<div class="wrapper">
 
-    <p>
-      Conducted a comparative machine learning study on human and bacterial genomes
-      to evaluate how genome structure impacts translation start-site prediction accuracy.
-      The project analyzed multiple classical and deep learning approaches on sequence classification tasks.
-    </p>
+    <j id="left">
+        <img src="./buttons/arrow2left.gif">
+    </j>
 
-    <p>
-      Implemented Logistic Regression, Random Forest, XGBoost, Multilayer Perceptrons,
-      and 1D Convolutional Neural Networks using both one-hot encoded DNA windows and k-mer frequency features.
-      Experimental results showed bacterial datasets achieved up to <strong>95–96% accuracy</strong>,
-      while human datasets plateaued near 55–60% due to biological complexity and weaker sequence motifs.
-    </p>
+    <ul class="carousel2">
 
-    <p>
-      This work demonstrated that prediction performance is fundamentally constrained by genomic structure,
-      highlighting how machine learning limitations can arise from underlying biological variability
-      rather than model architecture alone.
-    </p>
+        <li class="card">
+            <h2 class="project-title">
+                Telehealth Fundus Camera
+            </h2>
+            <a href="https://github.com/andrewtomfohrde/Telehealth-Fundus-Camera" target="_blank">
+                <span>See Github</span>
+            </a>
+        </li>
 
-    <div class="meta-links">
-      <span class="muted">
-        Tools: Python · Scikit-learn · XGBoost · PyTorch · CNNs · Genomic Feature Engineering · Data Analysis
-      </span>
-      <br>
-      <a href="https://github.com/andrewtomfohrde/Gene-Start-Site-Prediction-using-Machine-Learning" target="_blank">
-        View GitHub Repository
-      </a>
-    </div>
+        <li class="card">
+            <h2 class="project-title">
+                Gene Start Site Prediction using Machine Learning
+            </h2>
+            <a href="https://github.com/andrewtomfohrde/Gene-Start-Site-Prediction-using-Machine-Learning" target="_blank">
+                <span>See Github</span>
+            </a>
+        </li>
 
-  </div>
+        <li class="card">
+            <h2 class="project-title">
+                Visual Transit Simulator — Management System
+            </h2>
+            <a href="https://github.com/andrewtomfohrde/BusTransitWebsite" target="_blank">
+                <span>See Github</span>
+            </a>
+        </li>
 
-</article>
+        <li class="card">
+            <h2 class="project-title">
+                Arctic Lakes Segmentation using Deep Learning
+            </h2>
+        </li>
 
-       <article class="project-card">        
-            <div class="project-image" style="flex-direction: column; gap: 12px;">
-            <img src="bus.png" alt="Retinal imaging results" style="width:100%; border-radius:8px;">
-          </div>
+        <li class="card">
+            <h2 class="project-title">
+                Scrabble AI — Search Algorithm Comparison
+            </h2>
+            <a href="https://github.com/andrewtomfohrde/ScrabbleAI" target="_blank">
+                <span>See Github</span>
+            </a>
+        </li>
 
-          <div class="project-copy">
-            <h3>Visual Transit Simulator — Bus Stop Management System</h3>
-            <p>
-              Designed and implemented a Java-based bus stop management system that modeled stops,
-              routes, vehicles, and passenger flow within a larger transit simulation environment.
-              The system supported dynamic state updates and realistic movement of vehicles and riders
-              across configurable transit lines.
-            </p>
-            <p>
-              Integrated backend simulation logic with a web-based visualization layer using JSON messaging
-              to display real-time vehicle locations, stop activity, and passenger interactions in the browser.
-              This enabled a live view of simulation progress and system behavior.
-            </p>
-            <p>
-              Applied object-oriented design principles, UML modeling, and collaborative Git workflows
-              while working in a multi-file team codebase. The project strengthened experience in simulation design,
-              software architecture, and full-stack system integration.
-            </p>
+        <li class="card">
+            <h2 class="project-title">
+                Matrix Optimization
+            </h2>
+        </li>
 
-            <div class="meta-links">
-              <span class="muted">
-                Tools: Java · Git · Web Visualization · JSON Messaging · Object-Oriented Design · Agile Development
-              </span>
-              <br>
-              <a href="https://github.com/andrewtomfohrde/BusTransitWebsite" target="_blank">View GitHub Repository</a>
-            </div>
-          </div>
-        </article>
+    </ul>
 
-        <article class="project-card">
-          <div class="project-image" style="flex-direction: column; gap: 12px;">
-            <img src="ai4earth2.png" alt="Retinal imaging results" style="width:100%; border-radius:8px;">
-            <img src="ai4earth1.png" alt="Fundus camera hardware prototype" style="width:100%; border-radius:8px;">
-          </div>
+    <j id="right">
+        <img src="./buttons/arrow2right.gif">
+    </j>
 
-          <div class="project-copy">
-            <h3>Arctic Lakes Segmentation using Deep Learning</h3>
-            <p>
-              Conducted research through the National Science Foundation AI for Earth internship
-              to develop a deep learning pipeline for identifying Arctic lake regions from
-              multi-band Sentinel-2 satellite imagery.
-            </p>
-            <p>
-              Designed and trained a custom U-Net convolutional neural network in PyTorch,
-              implementing a full training workflow including loss computation using Binary Cross Entropy,
-              optimizer updates with Adam, and multi-epoch evaluation of model convergence.
-            </p>
-            <p>
-              Applied preprocessing, visualization, and prediction overlay techniques to compare
-              segmentation outputs with ground truth labels. Model performance was evaluated using
-              confusion matrices, precision, recall, F1 score, and Intersection-over-Union (IoU)
-              to measure boundary accuracy of Arctic lake detection.
-            </p>
-
-            <div class="meta-links">
-              <span class="muted">
-                Tools: PyTorch · U-Net · Satellite Imagery · Computer Vision · Model Evaluation · Remote Sensing
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-image" style="padding:0;">
-            <img src="scrabble.png" alt="Scrabble AI search algorithm comparison" style="width:100%; height:100%; object-fit:cover;">
-          </div>
-
-          <div class="project-copy">
-            <h3>Scrabble AI — Search Algorithm Comparison</h3>
-            <p>
-              Developed an AI-driven Scrabble simulation to compare multiple search strategies
-              for selecting optimal word placements under constrained board and tile conditions.
-            </p>
-            <p>
-              Implemented Monte Carlo Tree Search (MCTS), Beam Search, A*, Greedy Best-First Search,
-              and Depth-First Search in Python to explore move selection strategies and decision quality.
-              Algorithms were evaluated through head-to-head AI matchups.
-            </p>
-            <p>
-              Measured performance using custom metrics including win rate, runtime efficiency,
-              and memory usage. Collaborated on core game logic and testing workflows using Git,
-              strengthening experience in algorithm analysis, experimentation, and AI system design.
-            </p>
-
-            <div class="meta-links">
-              <span class="muted">
-                Tools: Python · MCTS · A* · Beam Search · Algorithm Analysis · Game AI · Performance Evaluation
-              </span>
-                   <br>
-      <a href="https://github.com/andrewtomfohrde/ScrabbleAI" target="_blank">
-        View GitHub Repository
-      </a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-
-<section id="skills">
-  <div class="container">
-    <h2 class="section-title">Skills</h2>
-    <div class="section-rule"></div>
-
-    <div class="card skills-card">
-      <h3 class="subheading">Programming Languages</h3>
-      <p class="muted">
-        Python · Java · C · C++ · C# · JavaScript · HTML · CSS · .NET
-      </p>
-
-      <h3 class="subheading">Machine Learning & Data</h3>
-      <p class="muted">
-        PyTorch · Deep Learning · CNNs · U-Net · Computer Vision · Model Evaluation · Algorithm Analysis ·
-        Data Preprocessing · Performance Benchmarking · ML Pipelines · Feature Engineering · Confusion Matrices ·
-        Precision/Recall/F1 · IoU · LLM Concepts · MySQL · RStudio · Tableau · Power BI
-      </p>
-
-      <h3 class="subheading">Embedded Software & Medical Device Software</h3>
-      <p class="muted">
-        Embedded Systems · Firmware Development Concepts · Microcontroller-Based Systems · State Machines ·
-        Resource-Constrained Systems · Raspberry Pi · Hardware/Software Integration · Medical Device Prototyping ·
-        IEC 62304 Familiarity · Design Controls · Design Inputs/Outputs · Software Development Lifecycle ·
-        Verification & Validation · Traceability · Risk Assessment · Regulatory Documentation
-      </p>
-
-      <h3 class="subheading">Testing, Debugging & Automation</h3>
-      <p class="muted">
-        Unit Testing · Integration Testing · Software Debugging · Firmware Debugging Concepts ·
-        Hardware/Software Troubleshooting · Root Cause Analysis · Test Case Development · Test Execution ·
-        Defect Documentation · Python Scripting · Basic Automation · Repeatable Workflows · Technical Documentation
-      </p>
-
-      <h3 class="subheading">Systems, Tools & Platforms</h3>
-      <p class="muted">
-        Git · Agile Development · Scrum Concepts · Jira · Azure DevOps · CI/CD Pipelines · AWS · Azure · Docker ·
-        Atlassian · Visual Studio · IntelliJ · GDB Debugging · Network Troubleshooting · WebSockets ·
-        SSH · JSON Messaging · Object-Oriented Design · Simulation Systems · Microsoft 365 · Excel ·
-        Active Directory · SAP (ERP) · Salesforce (CRM)
-      </p>
-
-      <h3 class="subheading">Cybersecurity & Communication Concepts</h3>
-      <p class="muted">
-        Cybersecurity Best Practices · Authentication · Encryption · Access Control · Secure Configuration ·
-        Secure Firmware Concepts · Bootloaders · Over-the-Air Update Concepts · Secure Update Workflows ·
-        BLE/Wi-Fi Concepts · Connected-Device Communication
-      </p>
-    </div>
-  </div>
-</section>
-
-
-<section id="contact">
-  <div class="container">
-    <h2 class="section-title">Contact</h2>
-    <div class="section-rule"></div>
-
-    <div class="contact-box">
-      <p>
-
-      </p>
-      <p>
-        <a href="https://linkedin.com/in/andrewtomfohrde" target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
+</div>
+       
       
-      </p>
+             <div class = "header">
+<h1 class = "heading">Experience </h1>
+      </div>
+        <div class="wrapper">
+        <i id="left"> <img src="./buttons/arrow1left.gif" > </i>
+        <ul class="carousel">
+         
+            <li class="card">
+                <div class="img">
+                 <a href="https://github.com/andrewtomfohrde/BusTransitWebsite">
+                 <img src="./images/professional/medicaldevice.png" alt="" draggable="false"> </a> </div>
+                <h2 style="color: #006600; font-weight:bold;">R&D Software Engineer Intern - University of Minnesota's Medical Device Center</h2>
+                <span>September 2025 – August 2026</span>
+            </li>
+            <li class="card">
+                <div class="img"><img src="./images/professional/nsf.png"  alt="" draggable="false"> </div>
+                <h2 style="color: #006600; font-weight:bold;">AI for Earth Research Intern - National Science Foundation</h2>
+                <span>May 2025 – Aug 2025</span>
+            </li>
+            <li class="card">
+            
+                <div class="img">
+                 <a href="https://github.com/andrewtomfohrde/BusTransitWebsite">
+                <img src="./images/professional/robotics.png"  alt="" draggable="false"> </a></div>
+                <h2 style="color: #006600; font-weight:bold;">Software Engineer Intern — Robotics at University of Minnesota</h2>
+                <span> Sep 2024 – December 2025</span>
+            </li>
+            <li class="card">
+                <div class="img"><img src="./images/professional/graco.png"  alt="" draggable="false"> </div>
+                <h2 style="color: #006600; font-weight:bold;">Information Systems Specialist Intern - Graco</h2>
+                <span> May 2024 – Sep 2024</span>
+            </li>
+            <li class="card">
+                <div class="img"><img src="./images/professional/radiok.png"  alt="" draggable="false"> </div>
+                <h2 style="color: #006600; font-weight:bold;">Underwriting Sales Representative - Radio K</h2>
+                <span> Apr 2024 – Sep 2024</span>
+            </li>
+        </ul>
+        <i id="right"> <img src="./buttons/arrow1right.gif" > </i>
+    </div> 
+      
+       
+               
+<div class="header">
+    <h1 class="heading">Skills</h1>
+
+    <details class="skill-dropdown">
+        <summary>Programming Languages & Software Development</summary>
+        <p class="paragraph0">
+            Python · Java · C · C++ · C# · JavaScript · TypeScript · R · SQL · HTML · CSS · .NET · Object-Oriented Programming · Object-Oriented Design · Data Structures · Algorithms · Algorithm Analysis · REST APIs · Flask · JSON
+        </p>
+    </details>
+
+    <details class="skill-dropdown">
+        <summary>Machine Learning, Data Science & Analytics</summary>
+        <p class="paragraph0">
+            PyTorch · scikit-learn · Deep Learning · CNNs · U-Net · Computer Vision · Generative AI · LLMs · LLM Concepts · Model Evaluation · Data Preprocessing · ML Pipelines · Feature Engineering · Performance Benchmarking · Confusion Matrices · Precision/Recall/F1 · IoU · Statistical Analysis · pandas · NumPy · RStudio · MySQL · Database Management · Data Modeling · Data Integration · Data Processing · Tableau · Power BI
+        </p>
+    </details>
+
+    <details class="skill-dropdown">
+        <summary>Embedded Systems, Hardware & Medical Device Software</summary>
+        <p class="paragraph0">
+            Embedded Systems · Firmware Development Concepts · Microcontroller-Based Systems · State Machines · Resource-Constrained Systems · Raspberry Pi · ROS · Gazebo · OpenCV · libcamera · Computer Architecture · Hardware/Software Integration · Sensor Integration · Stepper Motor Control · Device Communication · Simulation Systems · Medical Device Prototyping · IEC 62304 Familiarity · Design Controls · Design Inputs/Outputs · Software Development Lifecycle · Verification & Validation · Traceability · Risk Assessment · Regulatory Documentation
+        </p>
+    </details>
+
+    <details class="skill-dropdown">
+        <summary>Testing, Debugging & Automation</summary>
+        <p class="paragraph0">
+            Unit Testing · Integration Testing · Test Automation · Software Debugging · Firmware Debugging Concepts · Hardware/Software Troubleshooting · Root Cause Analysis · Test Case Development · Test Execution · Defect Documentation · Python Scripting · Basic Automation · Repeatable Workflows · Requirements Analysis · Technical Documentation · GDB Debugging · SDLC · Agile Development · Scrum Concepts · CI/CD Pipelines
+        </p>
+    </details>
+
+    <details class="skill-dropdown">
+        <summary>Operating Systems, Networking & Communication</summary>
+        <p class="paragraph0">
+            Windows · Linux · Unix · TCP/IP · SSH · VNC · WebSockets · JSON Messaging · Network Troubleshooting · System Administration · BLE/Wi-Fi Concepts · Connected-Device Communication
+        </p>
+    </details>
+
+    <details class="skill-dropdown">
+        <summary>Cybersecurity & Firmware Security</summary>
+        <p class="paragraph0">
+            Cybersecurity Best Practices · Authentication · Encryption · Access Control · Secure Configuration · Secure Firmware Concepts · Bootloaders · Over-the-Air Update Concepts · Secure Update Workflows
+        </p>
+    </details>
+
+    <details class="skill-dropdown">
+        <summary>Development Tools, Cloud & Enterprise Systems</summary>
+        <p class="paragraph0">
+            Git · GitHub · Jira · Atlassian · Azure DevOps · Visual Studio · IntelliJ · Docker · AWS · Microsoft Azure · Microsoft 365 · Microsoft Excel · SharePoint · Active Directory · SAP (ERP) · Salesforce (CRM) · Salesforce Apex Concepts · PowerShell · Technical Support
+        </p>
+    </details>
+
+    <details class="skill-dropdown">
+        <summary>GIS & Geospatial Technologies</summary>
+        <p class="paragraph0">
+            ArcGIS · QGIS · Spatial Analysis · Remote Sensing · Satellite Imagery
+        </p>
+    </details>
+
+</div>
+       
+                   
+<div class="header">
+    <h1 class="heading">Contact</h1>
+
+    <div class="contact-info">
+        <p>
+            Email:
+            <a href="mailto:andrewtomfohrde@gmail.com">
+                andrewtomfohrde@gmail.com
+            </a>
+        </p>
+
+        <p>
+            LinkedIn:
+            <a href="https://www.linkedin.com/in/andrew-tomfohrde-026b2b195/"
+               target="_blank" rel="noopener noreferrer">
+                Andrew Tomfohrde
+            </a>
+        </p>
     </div>
-  </div>
-</section>
+</div>
+      
+        </div>
+        <div class="scrollbar">
+            <div class="thumb" id="scrollbar-thumb"></div>
+        </div>
+    </div>
 
 
-  </main>
+     <img class="computer-cutout" src="./images/computer-cutout-website.png" alt="computer cutout">
+     
 
-  <footer>
-    © <span id="year"></span> Andrew Tomfohrde
-  </footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </body>
+
+
 </html>
+ <script>
+        // JavaScript for handling custom scrollbar functionality
+        const content = document.getElementById('scrollable-content');
+        const scrollbar = document.getElementById('scrollbar-thumb');
+
+        let isDragging = false;
+        let startY;
+        let startScrollTop;
+
+        // Event listener for starting the drag
+        scrollbar.addEventListener('mousedown', function (e) {
+            isDragging = true;
+            startY = e.clientY;
+            startScrollTop = content.scrollTop;
+            document.body.style.userSelect = 'none'; 
+        });
+
+        // Event listener for dragging
+        document.addEventListener('mousemove', function (e) {
+            if (isDragging) {
+                const deltaY = e.clientY - startY;
+                const contentScrollHeight = content.scrollHeight - content.clientHeight;
+                const thumbScrollHeight = scrollbar.parentElement
+                                         .clientHeight - scrollbar.clientHeight;
+
+                // Calculate how much to scroll based on thumb movement
+                const scrollAmount = (deltaY / thumbScrollHeight) * contentScrollHeight;
+                content.scrollTop = startScrollTop + scrollAmount;
+
+                // Move the scrollbar thumb accordingly
+                const thumbTop = (content.scrollTop / contentScrollHeight) * thumbScrollHeight;
+                scrollbar.style.top = `${thumbTop}px`;
+            }
+        });
+
+        // Event listener to stop the drag
+        document.addEventListener('mouseup', function () {
+            isDragging = false;
+            document.body.style.userSelect = 'auto';
+        });
+
+        // Sync thumb position with content scrolling
+        content.addEventListener('scroll', function () {
+            const contentScrollHeight = content.scrollHeight - content.clientHeight;
+            const thumbScrollHeight = scrollbar.parentElement 
+                                      .clientHeight - scrollbar.clientHeight;
+            const thumbTop = (content.scrollTop / contentScrollHeight) * thumbScrollHeight;
+            scrollbar.style.top = `${thumbTop}px`;
+        });
+    </script>
+<script>      
+function zoomOutMobile() {
+  var viewport = document.querySelector('meta[name="viewport"]');
+
+  if ( viewport ) {
+    viewport.content = "initial-scale=0.1";
+    viewport.content = "width=1200";
+  }
+}
+
+zoomOutMobile();
+
+
+</script>   
+
+<script>      
+document.addEventListener("DOMContentLoaded", function() {
+    const carousel = document.querySelector(".carousel");
+    const arrowBtns = document.querySelectorAll(".wrapper i");
+    const wrapper = document.querySelector(".wrapper");
+
+    const firstCard = carousel.querySelector(".card");
+    const firstCardWidth = firstCard.offsetWidth;
+
+    let isDragging = false,
+        startX,
+        startScrollLeft,
+        timeoutId;
+
+    const dragStart = (e) => { 
+        isDragging = true;
+        carousel.classList.add("dragging");
+        startX = e.pageX;
+        startScrollLeft = carousel.scrollLeft;
+    };
+
+    const dragging = (e) => {
+        if (!isDragging) return;
+    
+        // Calculate the new scroll position
+        const newScrollLeft = startScrollLeft - (e.pageX - startX);
+    
+        // Check if the new scroll position exceeds 
+        // the carousel boundaries
+        if (newScrollLeft <= 0 || newScrollLeft >= 
+            carousel.scrollWidth - carousel.offsetWidth) {
+            
+            // If so, prevent further dragging
+            isDragging = false;
+            return;
+        }
+    
+        // Otherwise, update the scroll position of the carousel
+        carousel.scrollLeft = newScrollLeft;
+    };
+
+    const dragStop = () => {
+        isDragging = false; 
+        carousel.classList.remove("dragging");
+    };
+
+    const autoPlay = () => {
+    
+        // Return if window is smaller than 800
+        if (window.innerWidth < 800) return; 
+        
+        // Calculate the total width of all cards
+        const totalCardWidth = carousel.scrollWidth;
+        
+        // Calculate the maximum scroll position
+        const maxScrollLeft = totalCardWidth - carousel.offsetWidth;
+        
+        // If the carousel is at the end, stop autoplay
+        if (carousel.scrollLeft >= maxScrollLeft) return;
+        
+        // Autoplay the carousel after every 2500ms
+        timeoutId = setTimeout(() => 
+            carousel.scrollLeft += firstCardWidth, 2500);
+    };
+
+    carousel.addEventListener("mousedown", dragStart);
+    carousel.addEventListener("mousemove", dragging);
+    document.addEventListener("mouseup", dragStop);
+    wrapper.addEventListener("mouseenter", () => 
+        clearTimeout(timeoutId));
+    wrapper.addEventListener("mouseleave", autoPlay);
+
+    // Add event listeners for the arrow buttons to 
+    // scroll the carousel left and right
+    arrowBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            carousel.scrollLeft += btn.id === "left" ? 
+                -firstCardWidth : firstCardWidth;
+                
+        });
+    });
+    
+ 
+});
+</script> 
+
+
+<script>      
+document.addEventListener("DOMContentLoaded", function() {
+    const carousel = document.querySelector(".carousel2");
+    const arrowBtns = document.querySelectorAll(".wrapper j");
+    const wrapper = document.querySelector(".wrapper");
+
+    const firstCard = carousel.querySelector(".card");
+    const firstCardWidth = firstCard.offsetWidth;
+
+    let isDragging = false,
+        startX,
+        startScrollLeft,
+        timeoutId;
+
+    const dragStart = (e) => { 
+        isDragging = true;
+        carousel.classList.add("dragging");
+        startX = e.pageX;
+        startScrollLeft = carousel.scrollLeft;
+    };
+
+    const dragging = (e) => {
+        if (!isDragging) return;
+    
+        // Calculate the new scroll position
+        const newScrollLeft = startScrollLeft - (e.pageX - startX);
+    
+        // Check if the new scroll position exceeds 
+        // the carousel boundaries
+        if (newScrollLeft <= 0 || newScrollLeft >= 
+            carousel.scrollWidth - carousel.offsetWidth) {
+            
+            // If so, prevent further dragging
+            isDragging = false;
+            return;
+        }
+    
+        // Otherwise, update the scroll position of the carousel
+        carousel.scrollLeft = newScrollLeft;
+    };
+
+    const dragStop = () => {
+        isDragging = false; 
+        carousel.classList.remove("dragging");
+    };
+
+    const autoPlay = () => {
+    
+        // Return if window is smaller than 800
+        if (window.innerWidth < 800) return; 
+        
+        // Calculate the total width of all cards
+        const totalCardWidth = carousel.scrollWidth;
+        
+        // Calculate the maximum scroll position
+        const maxScrollLeft = totalCardWidth - carousel.offsetWidth;
+        
+        // If the carousel is at the end, stop autoplay
+        if (carousel.scrollLeft >= maxScrollLeft) return;
+        
+        // Autoplay the carousel after every 2500ms
+        timeoutId = setTimeout(() => 
+            carousel.scrollLeft += firstCardWidth, 2500);
+    };
+
+    carousel.addEventListener("mousedown", dragStart);
+    carousel.addEventListener("mousemove", dragging);
+    document.addEventListener("mouseup", dragStop);
+    wrapper.addEventListener("mouseenter", () => 
+        clearTimeout(timeoutId));
+    wrapper.addEventListener("mouseleave", autoPlay);
+
+    // Add event listeners for the arrow buttons to 
+    // scroll the carousel left and right
+    arrowBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            carousel.scrollLeft += btn.id === "left" ? 
+                -firstCardWidth : firstCardWidth;
+                
+        });
+    });
+    
+ 
+});
+</script> 
+
+
+
